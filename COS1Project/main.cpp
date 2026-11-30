@@ -1,6 +1,9 @@
 #include <iostream>
 #include "Player.h"
 #include "Field.h"
+#include "Engine.h"
+
+using namespace Engine;
 
 Player* player = nullptr;
 
@@ -106,7 +109,7 @@ int main()
         std::cout << "3. View Stats\n";
         std::cout << "4. Exit\n";
         std::cout << "What would you like to do: ";
-        std::cin >> menuchoice;
+        menuchoice = GetIntInput();
         switch (menuchoice) {
         case 1: {
             int dif = 0;
@@ -119,7 +122,7 @@ int main()
                 std::cout << "3. Hard\n";
                 std::cout << "4. Return to Menu\n";
                 std::cout << "Choice: ";
-                std::cin >> dif;
+                dif = GetIntInput();
 
                 switch (dif) {
                 case 1: 
@@ -153,6 +156,9 @@ int main()
             break;
         case 4:
             delete player;
+            break;
+        default:
+            std::cout << "Error! Please enter a valid option!";
             break;
         }
     }
