@@ -128,6 +128,50 @@ bool Field::hasWon() const {
 	return true;
 }
 
+void Field::printField(int cRow, int cCol) {
+	std::cout << "\n   ";
+
+	for (int c = 0; c < width; c++) {
+		std::cout << c + 1 << " ";
+	}
+
+	std::cout << "\n";
+
+	for (int r = 0; r < height; r++) {
+		if (r + 1 < 10) {
+			std::cout << " ";
+		}
+		std::cout << r + 1 << " ";
+
+		for (int c = 0; c < width; c++) {
+			int index = r * width + c;
+
+			if (r == cRow && c == cCol) {
+				std::cout << "X ";
+			}
+			else if (!map[index].isRevealed()) {
+				std::cout << "# ";
+			}
+			else if (map[index].getBomb()) {
+				std::cout << "* ";
+			}
+			else {
+				int count = map[index].getAdjacentBombs();
+
+				if (count == 0) {
+					std::cout << ". ";
+				}
+				else {
+					std::cout << count << " ";
+				}
+			}
+		}
+
+		std::cout << "\n";
+	}
+	std::cout << std::endl;
+}
+
 void Field::printField() {
 	std::cout << "\n   ";
 

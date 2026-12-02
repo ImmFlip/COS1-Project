@@ -22,6 +22,7 @@ public:
 	Field(difficulty d);
 
 	void printField();
+	void printField(int cRow, int cCol);
 	void fillField(int tiles);
 
 	bool revealTile(int r, int c);

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <conio.h>
 
 namespace Engine {
 
@@ -27,5 +28,15 @@ namespace Engine {
 				std::cout << "Number is too large! Try again: ";
 			}
 		}
+	}
+
+	int GetKeyInput() {
+		return _getch();
+	}
+
+	void PrintControls() {
+		std::cout << "Move Cursor: Arrow keys\n";
+		std::cout << "Reveal Tile: Spacebar\n";
+		std::cout << "Exit Game:   ESC\n";
 	}
 }
