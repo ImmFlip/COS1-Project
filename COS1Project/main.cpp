@@ -71,6 +71,10 @@ void PlayGame(int dif) {
             case 27:
                 exitGame = true;
                 break;
+            case 'f':
+            case 'F':
+                game.Flags(cursorRow, cursorCol);
+                break;
             }
         }
     }
@@ -197,7 +201,7 @@ int main()
             delete player;
             break;
         default:
-            std::cout << "Error! Please enter a valid option!";
+            std::cout << "Error! Please enter a valid option!\n";
             break;
         }
     }

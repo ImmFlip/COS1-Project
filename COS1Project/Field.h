@@ -25,6 +25,7 @@ public:
 	void printField(int cRow, int cCol);
 	void fillField(int tiles);
 
+	void Flags(int r, int c);
 	bool revealTile(int r, int c);
 	void revealAll();
 	bool hasWon() const;

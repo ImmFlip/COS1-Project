@@ -3,6 +3,7 @@
 #include <string>
 #include <stdexcept>
 #include <conio.h>
+#include <Windows.h>
 
 namespace Engine {
 
@@ -37,6 +38,11 @@ namespace Engine {
 	void PrintControls() {
 		std::cout << "Move Cursor: Arrow keys\n";
 		std::cout << "Reveal Tile: Spacebar\n";
+		std::cout << "Place Flag:  F\n";
 		std::cout << "Exit Game:   ESC\n";
+	}
+
+	void SetColor(int color) {
+		SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 	}
 }

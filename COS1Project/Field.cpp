@@ -1,5 +1,6 @@
 #include "Field.h"
 #include <iostream>
+#include "Engine.h"
 
 Field::Field(difficulty d) {
 	switch (d) {
@@ -93,8 +94,19 @@ void Field::revealRecursive(int row, int col) {
 	}
 }
 
+void Field::Flags(int r, int c) {
+	int index = r * width + c;
+	if (!map[index].isRevealed()) {
+		map[index].Flag();
+	}
+}
+
 bool Field::revealTile(int row, int col) {
 	int index = row * width + col;
+
+	if (map[index].getFlag()) {
+		return true;
+	}
 
 	if (map[index].getBomb()) {
 		map[index].reveal();
@@ -147,7 +159,14 @@ void Field::printField(int cRow, int cCol) {
 			int index = r * width + c;
 
 			if (r == cRow && c == cCol) {
-				std::cout << "X ";
+				Engine::SetColor(112);
+			}
+			else {
+				Engine::SetColor(7);
+			}
+
+			if (map[index].getFlag()) {
+				std::cout << "! ";
 			}
 			else if (!map[index].isRevealed()) {
 				std::cout << "# ";
@@ -165,6 +184,7 @@ void Field::printField(int cRow, int cCol) {
 					std::cout << count << " ";
 				}
 			}
+			Engine::SetColor(7);
 		}
 
 		std::cout << "\n";
