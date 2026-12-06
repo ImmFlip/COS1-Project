@@ -7,6 +7,10 @@
 
 namespace Engine {
 
+	inline void cls() {
+		std::system("cls");
+	}
+
 	inline int GetIntInput() {
 		std::string input;
 		int number = 0;

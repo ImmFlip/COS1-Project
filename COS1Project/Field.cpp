@@ -142,15 +142,8 @@ bool Field::hasWon() const {
 }
 
 void Field::printField(int cRow, int cCol) {
-	std::cout << "\n   ";
-
-	std::cout << "\n";
-
+	Engine::cls();
 	for (int r = 0; r < height; r++) {
-		if (r + 1 < 10) {
-			std::cout << " ";
-		}
-
 		for (int c = 0; c < width; c++) {
 			int index = r * width + c;
 
@@ -192,20 +185,8 @@ void Field::printField(int cRow, int cCol) {
 }
 
 void Field::printField() {
-	std::cout << "\n   ";
-
-	for (int c = 0; c < width; c++) {
-		std::cout << std::right << std::setw(2) << c + 1 << " ";
-	}
-
-	std::cout << "\n";
-
-
+	Engine::cls();
 	for (int r = 0; r < height; r++) {
-		if (r + 1 < 10) {
-			std::cout << " ";
-		}
-		std::cout << r + 1 << " ";
 
 		for (int c = 0; c < width; c++) {
 			int index = r * width + c;
