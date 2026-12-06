@@ -7,7 +7,7 @@
 
 namespace Engine {
 
-	int GetIntInput() {
+	inline int GetIntInput() {
 		std::string input;
 		int number = 0;
 
@@ -31,18 +31,18 @@ namespace Engine {
 		}
 	}
 
-	int GetKeyInput() {
+	inline int GetKeyInput() {
 		return _getch();
 	}
 
-	void PrintControls() {
+	inline void PrintControls() {
 		std::cout << "Move Cursor: Arrow keys\n";
 		std::cout << "Reveal Tile: Spacebar\n";
 		std::cout << "Place Flag:  F\n";
 		std::cout << "Exit Game:   ESC\n";
 	}
 
-	void SetColor(int color) {
+	inline void SetColor(int color) {
 		SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 	}
 }

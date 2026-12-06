@@ -1,6 +1,7 @@
 #include "Field.h"
 #include <iostream>
 #include "Engine.h"
+#include <iomanip>
 
 Field::Field(difficulty d) {
 	switch (d) {
@@ -143,17 +144,12 @@ bool Field::hasWon() const {
 void Field::printField(int cRow, int cCol) {
 	std::cout << "\n   ";
 
-	for (int c = 0; c < width; c++) {
-		std::cout << c + 1 << " ";
-	}
-
 	std::cout << "\n";
 
 	for (int r = 0; r < height; r++) {
 		if (r + 1 < 10) {
 			std::cout << " ";
 		}
-		std::cout << r + 1 << " ";
 
 		for (int c = 0; c < width; c++) {
 			int index = r * width + c;
@@ -161,27 +157,30 @@ void Field::printField(int cRow, int cCol) {
 			if (r == cRow && c == cCol) {
 				Engine::SetColor(112);
 			}
+			else if (map[index].getFlag()) {
+				Engine::SetColor(4);
+			}
 			else {
 				Engine::SetColor(7);
 			}
 
 			if (map[index].getFlag()) {
-				std::cout << "! ";
+				std::cout << " ! ";
 			}
 			else if (!map[index].isRevealed()) {
-				std::cout << "# ";
+				std::cout << " # ";
 			}
 			else if (map[index].getBomb()) {
-				std::cout << "* ";
+				std::cout << " * ";
 			}
 			else {
 				int count = map[index].getAdjacentBombs();
 
 				if (count == 0) {
-					std::cout << ". ";
+					std::cout << " . ";
 				}
 				else {
-					std::cout << count << " ";
+					std::cout << " " << count << " ";
 				}
 			}
 			Engine::SetColor(7);
@@ -196,10 +195,11 @@ void Field::printField() {
 	std::cout << "\n   ";
 
 	for (int c = 0; c < width; c++) {
-		std::cout << c + 1 << " ";
+		std::cout << std::right << std::setw(2) << c + 1 << " ";
 	}
 
 	std::cout << "\n";
+
 
 	for (int r = 0; r < height; r++) {
 		if (r + 1 < 10) {
@@ -211,19 +211,19 @@ void Field::printField() {
 			int index = r * width + c;
 
 			if (!map[index].isRevealed()) {
-				std::cout << "# ";
+				std::cout << " # ";
 			}
 			else if (map[index].getBomb()) {
-				std::cout << "* ";
+				std::cout << " * ";
 			}
 			else {
 				int count = map[index].getAdjacentBombs();
 
 				if (count == 0) {
-					std::cout << ". ";
+					std::cout << " . ";
 				}
 				else {
-					std::cout << count << " ";
+					std::cout << " " << count << " ";
 				}
 			}
 		}
