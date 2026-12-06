@@ -1,5 +1,7 @@
 #include "Field.h"
 #include <iostream>
+#include "Engine.h"
+#include <iomanip>
 
 Field::Field(difficulty d) {
 	switch (d) {
@@ -93,8 +95,19 @@ void Field::revealRecursive(int row, int col) {
 	}
 }
 
+void Field::Flags(int r, int c) {
+	int index = r * width + c;
+	if (!map[index].isRevealed()) {
+		map[index].Flag();
+	}
+}
+
 bool Field::revealTile(int row, int col) {
 	int index = row * width + col;
+
+	if (map[index].getFlag()) {
+		return true;
+	}
 
 	if (map[index].getBomb()) {
 		map[index].reveal();
@@ -128,38 +141,70 @@ bool Field::hasWon() const {
 	return true;
 }
 
-void Field::printField() {
-	std::cout << "\n   ";
-
-	for (int c = 0; c < width; c++) {
-		std::cout << c + 1 << " ";
-	}
-
-	std::cout << "\n";
-
+void Field::printField(int cRow, int cCol) {
+	Engine::cls();
 	for (int r = 0; r < height; r++) {
-		if (r + 1 < 10) {
-			std::cout << " ";
-		}
-		std::cout << r + 1 << " ";
-
 		for (int c = 0; c < width; c++) {
 			int index = r * width + c;
 
-			if (!map[index].isRevealed()) {
-				std::cout << "# ";
+			if (r == cRow && c == cCol) {
+				Engine::SetColor(112);
+			}
+			else if (map[index].getFlag()) {
+				Engine::SetColor(4);
+			}
+			else {
+				Engine::SetColor(7);
+			}
+
+			if (map[index].getFlag()) {
+				std::cout << " ! ";
+			}
+			else if (!map[index].isRevealed()) {
+				std::cout << " # ";
 			}
 			else if (map[index].getBomb()) {
-				std::cout << "* ";
+				std::cout << " * ";
 			}
 			else {
 				int count = map[index].getAdjacentBombs();
 
 				if (count == 0) {
-					std::cout << ". ";
+					std::cout << " . ";
 				}
 				else {
-					std::cout << count << " ";
+					std::cout << " " << count << " ";
+				}
+			}
+			Engine::SetColor(7);
+		}
+
+		std::cout << "\n";
+	}
+	std::cout << std::endl;
+}
+
+void Field::printField() {
+	Engine::cls();
+	for (int r = 0; r < height; r++) {
+
+		for (int c = 0; c < width; c++) {
+			int index = r * width + c;
+
+			if (!map[index].isRevealed()) {
+				std::cout << " # ";
+			}
+			else if (map[index].getBomb()) {
+				std::cout << " * ";
+			}
+			else {
+				int count = map[index].getAdjacentBombs();
+
+				if (count == 0) {
+					std::cout << " . ";
+				}
+				else {
+					std::cout << " " << count << " ";
 				}
 			}
 		}
