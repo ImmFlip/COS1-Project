@@ -112,6 +112,7 @@ void PlayerMenu() {
         std::cout << "\nPlease select an option\n";
         std::cout << "1. Load Player\n";
         std::cout << "2. Create New Player\n";
+        std::cout << "3. Return to Main Menu\n";
         std::cout << "What would you like to do: ";
         std::cin >> menuchoice;
         switch (menuchoice) {
@@ -123,6 +124,9 @@ void PlayerMenu() {
             std::cout << "Creating defualt!\n" << std::endl;
             delete player;
             player = new Player("Default");
+            valid = true;
+            break;
+        case 3:
             valid = true;
             break;
         default:
