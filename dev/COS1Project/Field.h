@@ -26,6 +26,7 @@ public:
 	void fillField(int tiles);
 
 	void Flags(int r, int c);
+	void Sonar(int r, int c);
 	bool revealTile(int r, int c);
 	void revealAll();
 	bool hasWon() const;

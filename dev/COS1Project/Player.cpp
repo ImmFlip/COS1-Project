@@ -41,3 +41,36 @@ Player::Player(Player& other) {
 	winStreak = other.winStreak;
 	totalGames = other.totalGames;
 }
+
+void Player::PrintInv() {
+	if (inventory.empty()) {
+		std::cout << "Empty";
+		return;
+	}
+	else {
+		for (auto it = inventory.begin(); it != inventory.end(); it++) {
+			std::cout << it->GetName();
+			if (it != inventory.end() - 1) {
+				std::cout << ", ";
+			}
+		}
+	}
+}
+
+bool Player::HasItem(const std::string& name) {
+	for (auto it = inventory.begin(); it != inventory.end(); it++) {
+		if (it->GetName() == name) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void Player::RemoveItem(const std::string& name) {
+	for (auto it = inventory.begin(); it != inventory.end(); it++) {
+		if (it->GetName() == name) {
+			inventory.erase(it);
+			return;
+		}
+	}
+}
