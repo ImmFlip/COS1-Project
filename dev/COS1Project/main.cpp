@@ -218,7 +218,17 @@ int main()
                     purchased = Store::PurchaseItem(*player, choice);
                 }
                 else if (choice == 3 || choice == 4) {
-                    //integrate later
+                    purchased = Store::PurchaseUpgrade(*player, choice);
+                    if (choice == 3 && !purchased && player->HasDoubloon()) {
+                        std::cout << "\nYou have already purchased this upgrade!";
+                        Wait(1000);
+                        continue;
+                    }
+                    else if (choice == 4 && !purchased && player->HasSecondLife()) {
+                        std::cout << "\nYou have already purchased this upgrade!";
+                        Wait(1000);
+                        continue;
+                    }
                 }
                 else if (choice == 5) {}
                 else {

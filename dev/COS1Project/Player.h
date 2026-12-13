@@ -11,18 +11,26 @@ private:
 	int winStreak;
 	int totalGames;
 	int gold;
+	bool doubloon = false;
+	bool secondLife = false;
 public:
 	std::vector<Item> inventory = {};
-	Player() : name("Default"), wins(0), winStreak(0), totalGames(0), gold(100) {}
+	Player() : name("Default"), wins(0), winStreak(0), totalGames(0), gold(4000) {}
 	Player(std::string n) : name(n), wins(0), winStreak(0), totalGames(0), gold(0) {}
-	Player(std::string n, int w, int ws, int g, int gld) : name(n), wins(w), winStreak(ws), totalGames(g), gold(gld) {}
+	Player(std::string n, int w, int ws, int g, int gld, bool d, bool sl) : name(n), wins(w), winStreak(ws), totalGames(g), gold(gld), doubloon(d), secondLife(sl)
+	{}
 
 	void displayPlayer();
 	void setStreak(bool win);
 	void increment(bool win);
+	void PrintInv();
+
 	int GetGold() const { return gold; }
 	void SetGold(int g) { gold = g; }
-	void PrintInv();
+	bool HasDoubloon() const { return doubloon; }
+	void GotDoubloon() { doubloon = true; }
+	bool HasSecondLife() const { return secondLife; }
+	void GotSecondLife() { secondLife = true; }
 
 	Player& operator=(Player& other);
 	Player(Player& other);
