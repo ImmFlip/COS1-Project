@@ -2,100 +2,101 @@
 #include "Player.h"
 #include "Field.h"
 #include "Engine.h"
+#include "Store.h"
 
 using namespace Engine;
 
 Player* player = nullptr;
 
 void PlayGame(int dif) {
-    Field::difficulty d;
+    Field::difficulty d;        //Creates a difficulty with numeric value
     switch (dif) {
     case 1:
         d = Field::easy;
         break;
     case 2:
-        d = Field::medium;
+        d = Field::medium;      //Sets difficulty to eaier to read value before creating object
         break;
     case 3:
         d = Field::hard;
         break;
     }
 
-    Field game(d);
+    Field game(d);               // Creates new Field object with provided difficulty
 
     int cursorRow = 0;
-    int cursorCol = 0;
+    int cursorCol = 0;          // Cursor Position
 
     bool gameOver = false;
-    bool exitGame = false;
+    bool exitGame = false;          // Exit cases
 
-    while (!gameOver && !game.hasWon() && !exitGame) {
+    while (!gameOver && !game.hasWon() && !exitGame) {          // Main Game loop
         game.printField(cursorRow, cursorCol);
-        PrintControls();
+        PrintControls();                                        // Prints current field and controls
 
-        int key = GetKeyInput();
+        int key = GetKeyInput();                    // Waits for user to input a control
 
-        if (key == 0 || key == 224) {
+        if (key == 0 || key == 224) {           // if user enters an arrow key finds which one and moves cursor position
             key = GetKeyInput();
             switch (key) {
             case 72:
-                if (cursorRow > 0) {
+                if (cursorRow > 0) {        // Up arrow
                     cursorRow--;
                 }
                 break;
             case 80:
-                if (cursorRow < game.getHeight() - 1) {
+                if (cursorRow < game.getHeight() - 1) {         //down arrow
                     cursorRow++;
                 }
                 break;
             case 75:
-                if (cursorCol > 0) {
+                if (cursorCol > 0) {            // left arrow
                     cursorCol--;
                 }
                 break;
             case 77:
-                if (cursorCol < game.getWidth() - 1) {
+                if (cursorCol < game.getWidth() - 1) {          // right arrow
                     cursorCol++;
                 }
                 break;
             }
         }
-        else {
+        else {                                                      // other control inputs
             switch (key) {
             case 32:
-                if (!game.revealTile(cursorRow, cursorCol)) {
+                if (!game.revealTile(cursorRow, cursorCol)) {       //Spacebar reveals tile
                     std::cout << "\nBOOM! You hit a bomb!\n";
                     gameOver = true;
                 }
                 break;
             case 27:
-                exitGame = true;
+                exitGame = true;                                    //Esc key exits game
                 break;
             case 'f':
             case 'F':
-                game.Flags(cursorRow, cursorCol);
+                game.Flags(cursorRow, cursorCol);               // F key places flag
                 break;
             }
         }
     }
 
-    bool won = !gameOver && game.hasWon();
+    bool won = !gameOver && game.hasWon();                  // sets win condition to true if gameOver was not flagged and game.hasWon returns true
 
     game.revealAll();
-    game.printField();
+    game.printField();                          //reveals all tiles and prints the revealed field
 
     if (won) {
-        std::cout << "\nCongrats! You won!\n";
+        std::cout << "\nCongrats! You won!\n";      //increments players stats with a win
         player->increment(true);
         player->setStreak(true);
     }
     else if (exitGame) {
-        std::cout << "\nReturning to main menu...\n";
+        std::cout << "\nReturning to main menu...\n";       //increments players stats with a loss for leaving the game
         player->increment(false);
         player->setStreak(false);
     }
     else {
-        std::cout << "\nGame Over!\n";
+        std::cout << "\nGame Over!\n";              //increments players stats with a loss
         player->increment(false);
         player->setStreak(false);
     }
@@ -114,7 +115,7 @@ void PlayerMenu() {
         std::cout << "2. Create New Player\n";
         std::cout << "3. Return to Main Menu\n";
         std::cout << "What would you like to do: ";
-        std::cin >> menuchoice;
+        menuchoice = GetIntInput();
         switch (menuchoice) {
         case 1:
             std::cout << "\nLoad player selected not implemented yet\n";
@@ -123,7 +124,7 @@ void PlayerMenu() {
             std::cout << "\nCreate player selected not fully implemented yet\n";
             std::cout << "Creating defualt!\n" << std::endl;
             delete player;
-            player = new Player("Default");
+            player = new Player();
             valid = true;
             break;
         case 3:
@@ -140,13 +141,14 @@ int main()
 {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     int menuchoice = 0;
-    while (menuchoice != 4) {
+    while (menuchoice != 5) {
         std::cin.clear();
         std::cout << "\tMINESWEEPER\n";
         std::cout << "1. New Game\n";
         std::cout << "2. Player Selection\n";
         std::cout << "3. View Stats\n";
-        std::cout << "4. Exit\n";
+        std::cout << "4. View Shop\n";
+        std::cout << "5. Exit\n";
         std::cout << "What would you like to do: ";
         menuchoice = GetIntInput();
         switch (menuchoice) {
@@ -201,7 +203,37 @@ int main()
             std::cout << "\nStats selected\n";
             player->displayPlayer();
             break;
-        case 4:
+        case 4: {
+            if (player == nullptr) {
+                std::cout << "\nError! Please load a player first!\n\n";
+                break;
+            }
+            int choice = 0;
+            while (choice != 5) {
+                bool purchased = true;
+                Engine::cls();
+                Store::PrintStore(*player);
+                choice = GetIntInput();
+                if (choice == 1 || choice == 2) {
+                    purchased = Store::PurchaseItem(*player, choice);
+                }
+                else if (choice == 3 || choice == 4) {
+                    //integrate later
+                }
+                else if (choice == 5) {}
+                else {
+                    std::cout << "Please enter a valid option!";
+                    Wait(500);
+                }
+                if (purchased == false) {
+                    std::cout << "\nYou can not afford that!";
+                    Wait(1000);
+                }
+            }
+            cls();
+            break;
+        }
+        case 5:
             delete player;
             break;
         default:

@@ -4,6 +4,8 @@
 #include <stdexcept>
 #include <conio.h>
 #include <Windows.h>
+#include <thread>
+#include <chrono>
 
 namespace Engine {
 
@@ -48,5 +50,9 @@ namespace Engine {
 
 	inline void SetColor(int color) {
 		SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+	}
+
+	inline void Wait(int milliseconds) {
+		std::this_thread::sleep_for(std::chrono::milliseconds(milliseconds));
 	}
 }

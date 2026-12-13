@@ -24,7 +24,7 @@ After completing the above steps, feel free to begin updating this readme where 
 
 ### Student First & Last Name
 
-Hello my name is [enter name]. I am a student from [where are you from?]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
+Hello my name is [Caleb Markle]. I am a student from [Nashville, TN]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
 <br>
 
@@ -44,11 +44,11 @@ Each week I will summarize my milestone activity and progress by writing a stand
 
 ### Week 1
 
-Replace this paragraph with your stand up for this week. Use the prompts above to summarize your most recent milestone activity and work.
+Super late on posting due to traveling for Thanksgiving but I decided to go with making minesweeper because I remember going over to my grandparents house when I was a little kid and playing it for hours on their old computer. Traveling over to there house brought the memory back as I was reading over the assignments for the week! As far as progress goes I've got it in a bare bones functional state but I still want to optimize how the game looks and the controls for actually playing the game. Overall though, I feel like it is in a solid spot for week one!
 
 ### Week 2
 
-My next stand up will go here...
+With the rest of this week I was able to get the game board looking a lot cleaner! I made the tiles an extra space wider so that it looks a little less congested as well as removed the row and column numbers as they are no longer needed. I also added in the flag system to mark where a suspected mine is and make it unrevealable. Lastly I got the color system started with the cursor highlighting the tile it's on rather than covering up the character of the tile as well as making the flags red so that they are easier to spot. I haven't decided yet about coloring the numbers so I left them alone for now but that will probably change in week 3.
 
 ### Week 3
 
