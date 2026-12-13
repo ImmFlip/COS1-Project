@@ -6,6 +6,7 @@
 #include <Windows.h>
 #include <thread>
 #include <chrono>
+#include "Player.h"
 
 namespace Engine {
 
@@ -41,11 +42,16 @@ namespace Engine {
 		return _getch();
 	}
 
-	inline void PrintControls() {
+	inline void PrintControls(Player& p) {
 		std::cout << "Move Cursor: Arrow keys\n";
 		std::cout << "Reveal Tile: Spacebar\n";
 		std::cout << "Place Flag:  F\n";
-		std::cout << "Exit Game:   ESC\n";
+		if (p.HasItem("Sonar")) {
+			std::cout << "Use Sonar: S\n";
+		}
+		std::cout << "Exit Game:   ESC\n\n";
+		std::cout << "Inventory: ";
+		p.PrintInv();
 	}
 
 	inline void SetColor(int color) {

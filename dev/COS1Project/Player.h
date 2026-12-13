@@ -24,6 +24,8 @@ public:
 	void setStreak(bool win);
 	void increment(bool win);
 	void PrintInv();
+	bool HasItem(const std::string& name);
+	void RemoveItem(const std::string& name);
 
 	int GetGold() const { return gold; }
 	void SetGold(int g) { gold = g; }

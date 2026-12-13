@@ -102,6 +102,24 @@ void Field::Flags(int r, int c) {
 	}
 }
 
+void Field::Sonar(int r, int c) {
+	for (int row = r - 1; row <= r + 1; row++) {
+		for (int col = c - 1; col <= c + 1; col++) {
+
+			if (row < 0 || row >= height ||
+				col < 0 || col >= width) {
+				continue;
+			}
+
+			int index = row * width + col;
+
+			if (map[index].getBomb()) {
+				map[index].reveal();
+			}
+		}
+	}
+}
+
 bool Field::revealTile(int row, int col) {
 	int index = row * width + col;
 

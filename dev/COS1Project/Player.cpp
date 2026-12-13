@@ -56,3 +56,21 @@ void Player::PrintInv() {
 		}
 	}
 }
+
+bool Player::HasItem(const std::string& name) {
+	for (auto it = inventory.begin(); it != inventory.end(); it++) {
+		if (it->GetName() == name) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void Player::RemoveItem(const std::string& name) {
+	for (auto it = inventory.begin(); it != inventory.end(); it++) {
+		if (it->GetName() == name) {
+			inventory.erase(it);
+			return;
+		}
+	}
+}

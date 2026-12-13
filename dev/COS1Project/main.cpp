@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "Player.h"
 #include "Field.h"
 #include "Engine.h"
@@ -27,12 +28,14 @@ void PlayGame(int dif) {
     int cursorRow = 0;
     int cursorCol = 0;          // Cursor Position
 
+    bool secondLife = player->HasSecondLife();
     bool gameOver = false;
     bool exitGame = false;          // Exit cases
 
     while (!gameOver && !game.hasWon() && !exitGame) {          // Main Game loop
+        bool hasDefuse = player->HasItem("Defuse Kit");
         game.printField(cursorRow, cursorCol);
-        PrintControls();                                        // Prints current field and controls
+        PrintControls(*player);                                        // Prints current field and controls
 
         int key = GetKeyInput();                    // Waits for user to input a control
 
@@ -65,8 +68,41 @@ void PlayGame(int dif) {
             switch (key) {
             case 32:
                 if (!game.revealTile(cursorRow, cursorCol)) {       //Spacebar reveals tile
-                    std::cout << "\nBOOM! You hit a bomb!\n";
-                    gameOver = true;
+                    
+                    if (hasDefuse) {                                                                         //Checks for defuse kit item
+                        std::cout << "\n\nWould you like to use a defuse kit? (y/n): ";
+                        int ans = GetKeyInput();
+                        switch (ans) {
+                        case 'y':
+                        case 'Y':
+                            std::cout << "\n\nBomb Defused!";                                   //Defuses bomb if yes
+                            player->RemoveItem("Defuse Kit");
+                            Wait(1500);
+                            break;
+                        case 'n':
+                        case'N':
+                            if (!secondLife) {
+                                std::cout << "\n\nBOOM! You hit a bomb!\n";                     //Goes to second life check and end condition
+                                gameOver = true;
+                            }
+                            else if (secondLife) {
+                                std::cout << "\n\nBOOM! Second Life used!\n";
+                                Wait(1000);
+                                secondLife = false;
+                            }
+                        }
+                    }
+                    else if (!player->HasItem("Defuse Kit")) {
+                        if (!secondLife) {
+                            std::cout << "\n\nBOOM! You hit a bomb!\n";             //No defuse kits goes to second life and end condition
+                            gameOver = true;
+                        }
+                        else if (secondLife) {
+                            std::cout << "\n\nBOOM! Second Life used!\n";
+                            Wait(1000);
+                            secondLife = false;
+                        }
+                    }
                 }
                 break;
             case 27:
@@ -75,6 +111,17 @@ void PlayGame(int dif) {
             case 'f':
             case 'F':
                 game.Flags(cursorRow, cursorCol);               // F key places flag
+                break;
+            case 's':
+            case 'S':
+                if (player->HasItem("Sonar")) {
+                    game.Sonar(cursorRow, cursorCol);
+                    player->RemoveItem("Sonar");
+                }
+                else if (!player->HasItem("Sonar")) {
+                    std::cout << "\nYou do not have any sonars!";
+                    Wait(1500);
+                }
                 break;
             }
         }
