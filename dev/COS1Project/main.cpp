@@ -134,8 +134,8 @@ void PlayGame(int dif) {
 
     if (won) {
         std::cout << "\nCongrats! You won!\n";      //increments players stats with a win
-        player->increment(true);
         player->setStreak(true);
+        player->increment(true);
     }
     else if (exitGame) {
         std::cout << "\nReturning to main menu...\n";       //increments players stats with a loss for leaving the game

@@ -3,6 +3,7 @@
 
 void Player::displayPlayer() {
 	std::cout << "\nName:\t\t" << name << std::endl;
+	std::cout << "Money:\t\t" << gold << std::endl;
 	std::cout << "Wins:\t\t" << wins << std::endl;
 	std::cout << "Win Streak:\t" << winStreak << std::endl;
 	std::cout << "Total Games:\t" << totalGames << std::endl;
@@ -22,6 +23,12 @@ void Player::increment(bool win) {
 	totalGames++;
 	if (win) {
 		wins++;
+		if (HasDoubloon()) {
+			gold += ((10 * winStreak) * 2);
+		}
+		else {
+			gold += (10 * winStreak);
+		}
 	}
 }
 

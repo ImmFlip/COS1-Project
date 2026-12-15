@@ -171,6 +171,9 @@ void Field::printField(int cRow, int cCol) {
 			else if (map[index].getFlag()) {
 				Engine::SetColor(4);
 			}
+			else if (map[index].getBomb()) {
+				Engine::SetColor(4);
+			}
 			else {
 				Engine::SetColor(7);
 			}

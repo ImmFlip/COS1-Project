@@ -52,7 +52,8 @@ With the rest of this week I was able to get the game board looking a lot cleane
 
 ### Week 3
 
-Stay tuned, this stand up is coming soon...
+I got the store, items, and upgrades mostly set up and working now! Everything in the shop works with checks for if you can afford it and for the upgrades if you have already purchased them as they are one time buys. I still need to integrate the system that rewards the player money for winning a game which is why I have put mostly set up.  
+The gold doubloon upgrade doubles the amount of money earned from every game so I can't integrate that one until I get that system running. Other than that everything works!
 
 ### Week 4
 
