@@ -2,6 +2,7 @@
 #include <string>
 #include <cstring>
 #include <vector>
+#include <fstream>
 #include "Item.h"
 
 class Player {
@@ -20,6 +21,9 @@ public:
 	Player(std::string n, int w, int ws, int g, int gld, bool d, bool sl) : name(n), wins(w), winStreak(ws), totalGames(g), gold(gld), doubloon(d), secondLife(sl)
 	{}
 
+	static void SavePlayers(std::vector<Player>& players);
+	static std::vector<Player> LoadPlayers();
+
 	void displayPlayer();
 	void setStreak(bool win);
 	void increment(bool win);
@@ -33,8 +37,7 @@ public:
 	void GotDoubloon() { doubloon = true; }
 	bool HasSecondLife() const { return secondLife; }
 	void GotSecondLife() { secondLife = true; }
+	std::string GetName() const { return name; }
 
-	Player& operator=(Player& other);
-	Player(Player& other);
 };
 

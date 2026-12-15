@@ -19,7 +19,7 @@ namespace Engine {
 		int number = 0;
 
 		while (true) {
-			std::cin >> input;
+			std::getline(std::cin, input);
 
 			try {
 				size_t pos;

@@ -8,6 +8,7 @@
 using namespace Engine;
 
 Player* player = nullptr;
+std::vector<Player> players;
 
 void PlayGame(int dif) {
     Field::difficulty d;        //Creates a difficulty with numeric value
@@ -151,8 +152,7 @@ void PlayGame(int dif) {
 
 void PlayerMenu() {
 
-    //Setup file Input later
-    //For now just creates a default character
+    cls();
     
     int menuchoice = 0;
     bool valid = false;
@@ -164,18 +164,56 @@ void PlayerMenu() {
         std::cout << "What would you like to do: ";
         menuchoice = GetIntInput();
         switch (menuchoice) {
-        case 1:
-            std::cout << "\nLoad player selected not implemented yet\n";
-            break;
-        case 2:
-            std::cout << "\nCreate player selected not fully implemented yet\n";
-            std::cout << "Creating defualt!\n" << std::endl;
-            delete player;
-            player = new Player();
+        case 1: {
+            if (players.empty()) {
+                std::cout << "\nNo saved players found!\n";
+                break;
+            }
+            cls();
+            std::cout << "\n=== Select a Player ===\n";
+            for (size_t i = 0; i < players.size(); i++) {
+                std::cout << i + 1 << ". " << players[i].GetName() << "\n";
+            }
+            std::cout << "0. Return\n";
+            std::cout << "\nSelect an option: ";
+            int choice = GetIntInput();
+
+            if (choice == 0) {
+                cls();
+                break;
+            }
+            if (choice < 1 || choice > players.size()) {
+                std::cout << "\nInvalid player selected!\n";
+                break;
+            }
+            player = &players[choice - 1];
+            std::cout << "\nWelcome back, " << player->GetName() << "!\n";
+            Wait(1000);
+            cls();
             valid = true;
             break;
+        }
+        case 2: {
+            std::string name;
+            std::cout << "\nEnter your player name: ";
+            std::getline(std::cin, name);
+
+            if (name.empty()) {
+                std::cout << "\nName cannot be empty!\n";
+                break;
+            }
+            players.emplace_back(name);
+            player = &players.back();
+            std::cout << "\nPlayer successfully created!\n";
+            std::cout << "Welcome, " << name << "!\n";
+            Wait(1000);
+            cls();
+            valid = true;
+            break;
+        }
         case 3:
             valid = true;
+            cls();
             break;
         default:
             std::cout << "\nPlease enter a valid option!\n";
@@ -188,6 +226,7 @@ int main()
 {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     int menuchoice = 0;
+    players = Player::LoadPlayers();
     while (menuchoice != 5) {
         std::cin.clear();
         std::cout << "\tMINESWEEPER\n";
@@ -247,6 +286,7 @@ int main()
                 std::cout << "\nError! Please load a player first!\n" << std::endl;
                 break;
             }
+            cls();
             std::cout << "\nStats selected\n";
             player->displayPlayer();
             break;
@@ -291,7 +331,8 @@ int main()
             break;
         }
         case 5:
-            delete player;
+            Player::SavePlayers(players);
+            player = nullptr;
             break;
         default:
             std::cout << "Error! Please enter a valid option!\n";
