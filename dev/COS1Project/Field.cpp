@@ -171,6 +171,27 @@ void Field::printField(int cRow, int cCol) {
 			else if (map[index].getFlag()) {
 				Engine::SetColor(4);
 			}
+			else if (map[index].isRevealed() && map[index].getBomb()) {
+				Engine::SetColor(4);
+			}
+			else if (map[index].getAdjacentBombs() == 1) {
+				Engine::SetColor(9);
+			}
+			else if (map[index].getAdjacentBombs() == 2) {
+				Engine::SetColor(1);
+			}
+			else if (map[index].getAdjacentBombs() == 3) {
+				Engine::SetColor(11);
+			}
+			else if (map[index].getAdjacentBombs() == 4) {
+				Engine::SetColor(3);
+			}
+			else if (map[index].getAdjacentBombs() == 5) {
+				Engine::SetColor(10);
+			}
+			else if (map[index].getAdjacentBombs() == 6) {
+				Engine::SetColor(2);
+			}
 			else {
 				Engine::SetColor(7);
 			}
