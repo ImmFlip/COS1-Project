@@ -57,4 +57,6 @@ The gold doubloon upgrade doubles the amount of money earned from every game so 
 
 ### Week 4
 
-My final stand up...
+I got my final touches implemented and I'm happy to say that the project is finished! I still think there are some minor tweaks that could be done with coloring and visibility of the gameplay but with being restricted to the console I think it works. 
+
+Player creation, loading, and saving all work perfectly keeping everything in line for when you take a break from the game and re launch it at a later time so that you don't have to start over and the items are working as intended as well.
